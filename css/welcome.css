@@ -1,0 +1,179 @@
+/* ===== Welcome Screen ===== */
+.welcome-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: linear-gradient(180deg, #FFF8E7 0%, #FFE8D6 50%, #FFDAB9 100%);
+  text-align: center;
+  overflow-y: auto;
+}
+
+.welcome-mascot {
+  width: 180px;
+  height: 180px;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.welcome-title {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--color-orange);
+  line-height: 1.2;
+  margin-bottom: 4px;
+  animation: bounceIn 0.8s ease-out;
+}
+
+.welcome-subtitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.welcome-tagline {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.difficulty-section {
+  width: 100%;
+  max-width: 400px;
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+.difficulty-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.difficulty-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.difficulty-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  font-family: 'Nunito', sans-serif;
+}
+
+.difficulty-btn:active {
+  transform: scale(0.97);
+}
+
+.difficulty-btn .diff-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.difficulty-btn.beginner .diff-icon {
+  background: linear-gradient(135deg, #7BC950, #A5E085);
+}
+
+.difficulty-btn.intermediate .diff-icon {
+  background: linear-gradient(135deg, #4ECDC4, #7EDDD6);
+}
+
+.difficulty-btn.advanced .diff-icon {
+  background: linear-gradient(135deg, #9B5DE5, #B98BEE);
+}
+
+.difficulty-btn .diff-text h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.difficulty-btn .diff-text p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.difficulty-btn.beginner:active,
+.difficulty-btn.beginner:hover {
+  border-color: var(--color-green);
+}
+
+.difficulty-btn.intermediate:active,
+.difficulty-btn.intermediate:hover {
+  border-color: var(--color-teal);
+}
+
+.difficulty-btn.advanced:active,
+.difficulty-btn.advanced:hover {
+  border-color: var(--color-purple);
+}
+
+.continue-btn {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 400px;
+  animation: fadeInUp 0.6s ease-out 0.7s both;
+}
+
+.continue-btn .btn {
+  width: 100%;
+}
+
+/* Decorative elements */
+.welcome-deco {
+  position: fixed;
+  opacity: 0.15;
+  font-size: 3rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.welcome-deco:nth-child(1) { top: 5%; left: 5%; animation: float 4s ease-in-out infinite; }
+.welcome-deco:nth-child(2) { top: 15%; right: 8%; animation: float 5s ease-in-out infinite 1s; }
+.welcome-deco:nth-child(3) { bottom: 20%; left: 10%; animation: float 4.5s ease-in-out infinite 0.5s; }
+.welcome-deco:nth-child(4) { bottom: 10%; right: 5%; animation: float 3.5s ease-in-out infinite 1.5s; }
+
+@media (min-width: 768px) {
+  .welcome-title {
+    font-size: 4rem;
+  }
+  .welcome-mascot {
+    width: 220px;
+    height: 220px;
+  }
+  .difficulty-buttons {
+    flex-direction: row;
+  }
+  .difficulty-btn {
+    flex-direction: column;
+    text-align: center;
+    flex: 1;
+    padding: 24px 16px;
+  }
+}

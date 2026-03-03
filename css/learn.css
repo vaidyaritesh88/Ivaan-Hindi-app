@@ -1,0 +1,213 @@
+/* ===== Learn Screen ===== */
+.learn-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg-primary);
+}
+
+.learn-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.learn-content::-webkit-scrollbar { display: none; }
+
+/* Letter Card */
+.letter-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-medium);
+}
+
+.letter-card .letter-main {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 900;
+  color: var(--text-hindi);
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.letter-card .letter-main:active {
+  transform: scale(1.1);
+}
+
+.letter-card .letter-translit {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-orange);
+  margin-top: 2px;
+}
+
+.letter-card .letter-pronunciation {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.letter-card .letter-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.letter-card .example-emoji {
+  font-size: 2rem;
+}
+
+.letter-card .example-text {
+  text-align: left;
+}
+
+.letter-card .example-word {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.letter-card .example-meaning {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Audio Button */
+.audio-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-round);
+  background: linear-gradient(135deg, var(--color-orange), var(--color-orange-light));
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+  transition: transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.audio-btn:active {
+  transform: scale(0.9);
+}
+
+.audio-btn.playing {
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+/* Navigation Arrows */
+.learn-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 480px;
+  padding: 0 8px;
+}
+
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-round);
+  background: white;
+  border: 3px solid #EEE;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+}
+
+.nav-arrow:active {
+  transform: scale(0.9);
+  border-color: var(--color-orange);
+}
+
+.nav-arrow[disabled] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Progress Dots */
+.learn-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.learn-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-round);
+  background: #DDD;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.learn-dot.active {
+  background: var(--color-orange);
+  width: 24px;
+  border-radius: 5px;
+}
+
+.learn-dot.visited {
+  background: var(--color-green);
+}
+
+/* Start Quiz Button */
+.start-quiz-section {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.start-quiz-section .btn {
+  width: 100%;
+}
+
+/* Letter detail buttons row */
+.letter-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .letter-card {
+    padding: 28px 32px;
+  }
+  .letter-card .letter-main {
+    font-size: 8rem;
+  }
+  .letter-card .letter-translit {
+    font-size: 2rem;
+  }
+}
